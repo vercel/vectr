@@ -60,18 +60,21 @@ sequenceDiagram
 Each step in the image processing workflow is isolated and runs on a separate serverless function with automatic retries:
 
 **Step 1: Upload Image** (`upload-image.ts`)
+
 - 💾 Uploads to Vercel Blob Storage
 - ⏱️ Handles rate limiting with 1-minute retry delays
 - 🔄 Maximum 3 retry attempts
 - ❌ Fatal error on quota exceeded or invalid files
 
 **Step 2: Generate Description** (`generate-description.ts`)
+
 - 🤖 Uses Grok 2 Vision AI to analyze the image
 - ⏱️ Handles rate limiting with 5-minute retry delays
 - 🔄 Maximum 5 retry attempts
 - ❌ Fatal error on invalid/unsupported images
 
 **Step 3: Index Image** (`index-image.ts`)
+
 - 🔎 Indexes description AND blob metadata in Upstash
 - 💾 Stores all image data (url, size, contentType, etc.) as metadata
 - ⏱️ Handles rate limiting with 1-minute retry delays
@@ -126,13 +129,13 @@ git clone https://github.com/your-username/vectr.git
 cd vectr
 ```
 
-2. Install dependencies:
+1. Install dependencies:
 
 ```bash
 pnpm install
 ```
 
-3. Set up environment variables:
+1. Set up environment variables:
 
 Create a `.env.local` file with:
 
@@ -141,14 +144,17 @@ Create a `.env.local` file with:
 UPSTASH_SEARCH_URL="https://..."
 UPSTASH_SEARCH_TOKEN="..."
 
-# Vercel Blob
-BLOB_READ_WRITE_TOKEN="..."
+# Vercel Blob (OIDC) — provided by `vercel env pull`
+VERCEL_OIDC_TOKEN="..."   # short-lived, auto-rotated
+BLOB_STORE_ID="..."
 
 # AI Gateway Key (only needed locally)
 AI_GATEWAY_API_KEY="..."
 ```
 
-4. Run the development server:
+> When your code runs on Vercel, `VERCEL_OIDC_TOKEN` and `BLOB_STORE_ID` are injected and rotated automatically — nothing to configure.
+
+1. Run the development server:
 
 ```bash
 pnpm dev
@@ -194,7 +200,8 @@ vectr/
 |----------|-------------|----------|
 | `UPSTASH_SEARCH_URL` | Upstash Vector Search endpoint | Yes |
 | `UPSTASH_SEARCH_TOKEN` | Upstash authentication token | Yes |
-| `BLOB_READ_WRITE_TOKEN` | Vercel Blob Storage token | Yes |
+| `VERCEL_OIDC_TOKEN` | Short-lived OIDC token for Vercel Blob (auto-injected on Vercel, `vercel env pull` locally) | Yes |
+| `BLOB_STORE_ID` | Vercel Blob store id, paired with OIDC (auto-injected when a store is connected) | Yes |
 | `XAI_API_KEY` | xAI API key for Grok Vision | Yes |
 
 ## 📊 Observability

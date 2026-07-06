@@ -1,6 +1,6 @@
 export const env = {
-  // From Blob Storage Integration
-  BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN,
+  // From Blob Storage Integration.
+  BLOB_STORE_ID: process.env.BLOB_STORE_ID,
 
   // From Upstash Search Integration
   UPSTASH_SEARCH_REST_READONLY_TOKEN:
