@@ -60,21 +60,18 @@ sequenceDiagram
 Each step in the image processing workflow is isolated and runs on a separate serverless function with automatic retries:
 
 **Step 1: Upload Image** (`upload-image.ts`)
-
 - 💾 Uploads to Vercel Blob Storage
 - ⏱️ Handles rate limiting with 1-minute retry delays
 - 🔄 Maximum 3 retry attempts
 - ❌ Fatal error on quota exceeded or invalid files
 
 **Step 2: Generate Description** (`generate-description.ts`)
-
 - 🤖 Uses Grok 2 Vision AI to analyze the image
 - ⏱️ Handles rate limiting with 5-minute retry delays
 - 🔄 Maximum 5 retry attempts
 - ❌ Fatal error on invalid/unsupported images
 
 **Step 3: Index Image** (`index-image.ts`)
-
 - 🔎 Indexes description AND blob metadata in Upstash
 - 💾 Stores all image data (url, size, contentType, etc.) as metadata
 - ⏱️ Handles rate limiting with 1-minute retry delays
@@ -129,13 +126,13 @@ git clone https://github.com/your-username/vectr.git
 cd vectr
 ```
 
-1. Install dependencies:
+2. Install dependencies:
 
 ```bash
 pnpm install
 ```
 
-1. Set up environment variables:
+3. Set up environment variables:
 
 Create a `.env.local` file with:
 
@@ -152,9 +149,7 @@ BLOB_STORE_ID="..."
 AI_GATEWAY_API_KEY="..."
 ```
 
-> When your code runs on Vercel, `VERCEL_OIDC_TOKEN` and `BLOB_STORE_ID` are injected and rotated automatically — nothing to configure.
-
-1. Run the development server:
+4. Run the development server:
 
 ```bash
 pnpm dev
