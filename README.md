@@ -141,8 +141,9 @@ Create a `.env.local` file with:
 UPSTASH_SEARCH_URL="https://..."
 UPSTASH_SEARCH_TOKEN="..."
 
-# Vercel Blob
-BLOB_READ_WRITE_TOKEN="..."
+# Vercel Blob (OIDC) — provided by `vercel env pull`
+VERCEL_OIDC_TOKEN="..."   # short-lived, auto-rotated
+BLOB_STORE_ID="..."
 
 # AI Gateway Key (only needed locally)
 AI_GATEWAY_API_KEY="..."
@@ -194,7 +195,8 @@ vectr/
 |----------|-------------|----------|
 | `UPSTASH_SEARCH_URL` | Upstash Vector Search endpoint | Yes |
 | `UPSTASH_SEARCH_TOKEN` | Upstash authentication token | Yes |
-| `BLOB_READ_WRITE_TOKEN` | Vercel Blob Storage token | Yes |
+| `VERCEL_OIDC_TOKEN` | Short-lived OIDC token for Vercel Blob (auto-injected on Vercel, `vercel env pull` locally) | Yes |
+| `BLOB_STORE_ID` | Vercel Blob store id, paired with OIDC (auto-injected when a store is connected) | Yes |
 | `XAI_API_KEY` | xAI API key for Grok Vision | Yes |
 
 ## 📊 Observability
